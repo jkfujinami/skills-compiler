@@ -1,0 +1,89 @@
+[project]
+name = "skill-compiler"
+version = "0.1.0"
+description = "Antigravity Skills Compiler - ネストされたスキル構造をフラットな形式にコンパイル"
+readme = "README.md"
+authors = [
+    { name = "nagitengtian868-jpg", email = "nagitengtian868@gamil.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "click>=8.3.1",
+    "pyyaml>=6.0.3",
+    "rich>=14.2.0",
+]
+
+[project.scripts]
+skill-compiler = "skill_compiler:main"
+
+[build-system]
+requires = ["uv_build>=0.9.5,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.14.13",
+]
+
+# Ruff configuration
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # Pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade
+    "ANN",  # flake8-annotations
+    "S",    # flake8-bandit
+    "C4",   # flake8-comprehensions
+    "RUF",  # Ruff-specific rules
+]
+ignore = [
+    "S101",    # Use of assert (allow in tests)
+    "RUF001",  # String contains ambiguous characters (allow Japanese)
+    "RUF002",  # Docstring contains ambiguous characters (allow Japanese)
+    "RUF003",  # Comment contains ambiguous characters (allow Japanese)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["skill_compiler"]
+
+# Mypy configuration
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+plugins = []
+
+[[tool.mypy.overrides]]
+module = "yaml"
+ignore_missing_imports = true
+
+# Pytest configuration
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --cov=skill_compiler --cov-report=term-missing"
+
+# Coverage configuration
+[tool.coverage.run]
+source = ["src/skill_compiler"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
